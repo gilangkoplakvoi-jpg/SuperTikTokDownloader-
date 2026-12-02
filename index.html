@@ -41,7 +41,19 @@
     <img src="logo.png" alt="" height="38">
     <span>Super TikTok Downloader</span>
   </a>
-  <a class="top-btn get-app-link" href="#pasang" aria-label="Unduh aplikasi"><img src="icons/phone-v.svg" alt="" width="18" height="18"><span>Unduh app</span></a>
+  <button type="button" class="top-btn get-app-link" id="appToggle" aria-expanded="false" aria-controls="appPanel" aria-label="Unduh aplikasi"><img src="icons/phone-v.svg" alt="" width="18" height="18"><span>Unduh app</span></button>
+  <div class="app-panel" id="appPanel" role="dialog" aria-label="Unduh aplikasi Android">
+    <div class="ap-head">
+      <img src="logo.png" alt="" height="40">
+      <div class="ap-text"><b>Aplikasi Android</b><small>Gratis, sekitar 1,4 MB</small></div>
+      <button type="button" class="ap-close" id="appClose" aria-label="Tutup"><img src="icons/close.svg" alt="" width="18" height="18"></button>
+    </div>
+    <a class="ga-btn primary" id="apkDl" href="SuperTikTokDownloader.apk" download="SuperTikTokDownloader.apk">
+      <img src="icons/phone-d.svg" alt="" width="24" height="24">
+      <span><b>Unduh APK</b><small>Super TikTok Downloader</small></span>
+    </a>
+    <p class="ap-note">Setelah diunduh, ketuk filenya lalu izinkan “Pasang dari sumber tidak dikenal”.</p>
+  </div>
 </header>
 
 <main>
@@ -88,23 +100,6 @@
       <li><img src="icons/paste-v.svg" alt="" width="28" height="28"><div><strong>Tempel di sini</strong><p>Ketuk Tempel, lalu Ambil video.</p></div></li>
       <li><img src="icons/hd-v.svg" alt="" width="28" height="28"><div><strong>Pilih kualitas</strong><p>Simpan dalam HD, standar, atau hanya audionya.</p></div></li>
     </ol>
-  </section>
-  <section class="get-app" id="pasang">
-    <div class="ga-text">
-      <h2>Pasang di HP-mu</h2>
-      <p>Buka lebih cepat dari layar utama, tampil penuh layar, tanpa membuka browser.</p>
-    </div>
-    <div class="ga-actions">
-      <a class="ga-btn primary" href="SuperTikTokDownloader.apk" download>
-        <img src="icons/phone-d.svg" alt="" width="24" height="24">
-        <span><b>Unduh APK Android</b><small>Gratis, sekitar 1,4 MB</small></span>
-      </a>
-      <button type="button" class="ga-btn" id="pwaBtn" hidden>
-        <img src="icons/download-v.svg" alt="" width="24" height="24">
-        <span><b>Pasang dari browser</b><small>Tanpa file APK</small></span>
-      </button>
-    </div>
-    <p class="ga-note">Setelah diunduh, ketuk filenya lalu izinkan “Pasang dari sumber tidak dikenal”. Pengguna iPhone: buka lewat Safari, ketuk Bagikan, lalu Tambah ke Layar Utama.</p>
   </section>
 </main>
 

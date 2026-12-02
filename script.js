@@ -238,14 +238,31 @@ if ('serviceWorker' in navigator) {
 }
 
 
-/* Tombol "Pasang dari browser" (muncul hanya jika browser mendukung) */
+/* Menu "Unduh app": toolbar di bawah header */
 (() => {
-  const btn = document.getElementById('pwaBtn');
-  let evt = null;
-  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); evt = e; btn.hidden = false; });
-  btn.addEventListener('click', async () => {
-    if (!evt) return;
-    evt.prompt(); await evt.userChoice; evt = null; btn.hidden = true;
+  const toggle = $('appToggle'), panel = $('appPanel'), dl = $('apkDl');
+  const set = (open) => { panel.classList.toggle('open', open); toggle.setAttribute('aria-expanded', open); };
+  toggle.addEventListener('click', (e) => { e.stopPropagation(); set(!panel.classList.contains('open')); });
+  $('appClose').addEventListener('click', () => set(false));
+  document.addEventListener('click', (e) => { if (e.isTrusted && !panel.contains(e.target)) set(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+
+  // Cek dulu apakah file APK benar-benar ada di server, supaya tidak mengunduh file kosong.
+  dl.addEventListener('click', async (e) => {
+    e.preventDefault();
+    const url = dl.getAttribute('href'), small = dl.querySelector('small'), old = small.textContent;
+    small.textContent = 'Memeriksa file...';
+    try {
+      const r = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+      if (!r.ok || /text\/html/i.test(r.headers.get('content-type') || '')) throw new Error('missing');
+      const a = document.createElement('a');
+      a.href = url; a.download = 'SuperTikTokDownloader.apk';
+      document.body.appendChild(a); a.click(); a.remove();
+      small.textContent = 'Unduhan dimulai, cek notifikasi';
+    } catch (err) {
+      dl.classList.add('fail');
+      small.textContent = err.message === 'missing' ? 'File APK belum ada di server' : 'Gagal, periksa koneksi internet';
+    }
+    setTimeout(() => { small.textContent = old; dl.classList.remove('fail'); }, 4000);
   });
-  window.addEventListener('appinstalled', () => { btn.hidden = true; });
 })();

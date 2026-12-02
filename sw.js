@@ -2,7 +2,7 @@
 // - File situs: coba internet dulu (supaya update dari GitHub langsung terlihat), cadangan dari cache.
 // - Gambar dan ikon: ambil dari cache dulu supaya cepat.
 // - Permintaan ke API TikTok / situs lain tidak disentuh sama sekali.
-const CACHE = 'super-tiktok-v1';
+const CACHE = 'super-tiktok-v2';
 const SHELL = ['./', 'index.html', 'style.css', 'script.js', 'manifest.json', 'logo.png', 'favicon.png'];
 
 self.addEventListener('install', (e) => {
@@ -22,6 +22,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+  if (/\.apk$/i.test(url.pathname)) return; // file unduhan: langsung dari jaringan
 
   const isImage = /\.(png|jpe?g|svg|ico|webp)$/i.test(url.pathname);
   e.respondWith(isImage ? cacheFirst(req) : networkFirst(req));

@@ -159,27 +159,32 @@ footer p{margin:0 0 4px}
 @keyframes ok{0%{box-shadow:0 0 0 0 rgba(111,208,164,.55)}100%{box-shadow:0 0 0 14px rgba(111,208,164,0)}}
 @keyframes okdot{0%{transform:scale(.8)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
 
-/* ---------- Menu & bagian pasang aplikasi ---------- */
+/* ---------- Menu unduh aplikasi (toolbar di bawah header) ---------- */
+.top{z-index:30}
 .top-btn{position:relative;overflow:hidden;flex:none;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;background:rgba(31,55,96,.8);border:1px solid var(--line);color:var(--accent);font-weight:600;font-size:.82rem;text-decoration:none;transition:background .2s,transform .2s}
 .top-btn:hover{background:#294671;transform:translateY(-1px)}
-.in-app .get-app,.in-app .get-app-link{display:none!important}
-.get-app{margin-top:56px;padding:26px 22px;border-radius:32px;background:rgba(22,41,74,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line);scroll-margin-top:20px}
-.get-app h2{font-weight:700;font-size:1.4rem;margin:0 0 6px}
-.get-app p{margin:0;color:var(--muted)}
-.ga-actions{display:grid;gap:12px;margin-top:20px}
+.top-btn[aria-expanded="true"]{background:var(--accent);color:var(--navy)}
+.top-btn[aria-expanded="true"] img{filter:brightness(0) saturate(100%) invert(8%) sepia(40%) saturate(1500%) hue-rotate(185deg)}
+.in-app .app-panel,.in-app .get-app-link{display:none!important}
+.app-panel{position:absolute;z-index:40;top:calc(100% - 8px);right:20px;width:min(380px,calc(100vw - 40px));padding:16px;border-radius:26px;background:rgba(22,41,74,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid #34538A;box-shadow:0 24px 60px -12px rgba(0,0,0,.65);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-12px) scale(.97);transform-origin:top right;transition:opacity .22s,transform .28s cubic-bezier(.2,.9,.3,1.2),visibility .22s}
+.app-panel.open{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+.ap-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ap-head>img{width:auto;height:40px}
+.ap-text{flex:1;min-width:0}
+.ap-text b{display:block;font-weight:600;line-height:1.3}
+.ap-text small{color:var(--muted);font-size:.8rem}
+.ap-close{position:relative;overflow:hidden;flex:none;width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--tint);transition:background .2s}
+.ap-close:hover{background:#294671}
 .ga-btn{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 18px;border-radius:20px;border:2px solid var(--line);background:rgba(12,27,51,.4);color:var(--ink);text-decoration:none;transition:transform .2s,border-color .2s,background .2s}
-.ga-btn:hover{transform:translateY(-3px);border-color:var(--accent)}
+.ga-btn:hover{transform:translateY(-2px)}
 .ga-btn:active{transform:scale(.98)}
-.ga-btn b{display:block;font-weight:600}
+.ga-btn b{display:block;font-weight:700}
 .ga-btn small{color:var(--muted)}
 .ga-btn.primary{background:var(--accent);border-color:var(--accent);color:var(--navy)}
-.ga-btn.primary small{color:rgba(12,27,51,.72)}
-.ga-btn.primary b{font-weight:700}
-.ga-btn[hidden]{display:none}
-.ga-note{margin-top:16px!important;font-size:.8rem;line-height:1.55}
-@media(min-width:760px){.ga-actions{grid-template-columns:1fr 1fr}.get-app{padding:32px}}
-
-.brand span{overflow:hidden;text-overflow:ellipsis}
+.ga-btn.primary:hover{background:var(--accent-d);border-color:var(--accent-d)}
+.ga-btn.primary small{color:rgba(12,27,51,.75)}
+.ga-btn.fail{background:var(--err);border-color:var(--err)}
+.ap-note{margin:12px 4px 0;color:var(--muted);font-size:.78rem;line-height:1.5}
 @media(max-width:440px){
   .top-btn.get-app-link{width:42px;height:42px;padding:0;justify-content:center}
   .top-btn.get-app-link span{display:none}
