@@ -1,2 +1,3 @@
-# SuperTikTokDownloader-
-Website Donwloader vidio tiktok tanpa iklan cepat dan aman
+# Super TikTok Downloader
+
+Website untuk mengunduh video TikTok tanpa watermark (HD / standar), audio MP3, dan foto slideshow.
