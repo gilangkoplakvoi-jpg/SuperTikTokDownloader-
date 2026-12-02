@@ -3,6 +3,9 @@
   "target": {
     "namespace": "android_app",
     "package_name": "app.vercel.supertiktokdownloader.twa",
-    "sha256_cert_fingerprints": ["1E:EE:3E:53:C4:29:27:E6:60:FC:1A:50:A5:CD:17:47:FE:24:7C:D2:E8:20:65:66:DD:9C:C8:AB:40:E6:A5:9F"]
+    "sha256_cert_fingerprints": [
+      "A7:45:CF:8F:41:CB:72:AE:6F:D2:65:14:8B:BC:26:EB:96:42:C0:D2:38:30:E6:0B:35:21:E4:EA:05:65:A8:7C",
+      "1E:EE:3E:53:C4:29:27:E6:60:FC:1A:50:A5:CD:17:47:FE:24:7C:D2:E8:20:65:66:DD:9C:C8:AB:40:E6:A5:9F"
+    ]
   }
 }]
