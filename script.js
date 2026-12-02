@@ -218,3 +218,16 @@ function render(d) {
   result.hidden = false;
   result.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
+
+
+/* Riak halus saat tombol disentuh */
+document.addEventListener('pointerdown', (e) => {
+  const b = e.target.closest('.go, .opt, .dl, .all-btn, .paste');
+  if (!b || b.disabled) return;
+  const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2;
+  const s = document.createElement('span');
+  s.className = 'ripple';
+  s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+  b.appendChild(s);
+  setTimeout(() => s.remove(), 700);
+});
