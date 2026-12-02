@@ -101,11 +101,26 @@ h1{font-weight:700;font-size:clamp(2rem,6.4vw,3.2rem);line-height:1.15;letter-sp
 .opt.done{border-color:#6FD0A4}
 .opt.fail{border-color:var(--err)}
 
-.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
-.photo{position:relative;border-radius:18px;overflow:hidden;background:var(--tint);aspect-ratio:3/4}
-.photo img{width:100%;height:100%;object-fit:cover}
-.photo button{position:absolute;left:8px;right:8px;bottom:8px;display:flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:999px;padding:8px;background:rgba(12,27,51,.88);color:var(--ink);font-weight:600;font-size:.8rem;transition:background .2s}
-.photo button:hover{background:#2A4A7C}
+.gallery-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.gallery-head b{display:block;font-weight:600;font-size:1.05rem}
+.gallery-head small{display:block;color:var(--muted);font-size:.8rem;line-height:1.4}
+.all-btn{flex:none;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:11px 18px;background:var(--accent);color:var(--navy);font-weight:700;font-size:.85rem;white-space:nowrap;transition:background .2s,transform .2s}
+.all-btn:hover:not(:disabled){background:var(--accent-d);transform:translateY(-2px)}
+.all-btn:disabled{opacity:.85;cursor:progress}
+.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.photo{position:relative;border-radius:22px;overflow:hidden;background:var(--tint);aspect-ratio:3/4;isolation:isolate}
+.photo>img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.photo:hover>img{transform:scale(1.05)}
+.photo::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(to top,rgba(12,27,51,.75),transparent);pointer-events:none;z-index:1}
+.photo .num{position:absolute;top:10px;left:10px;z-index:2;min-width:28px;height:28px;padding:0 9px;display:grid;place-items:center;border-radius:999px;background:rgba(12,27,51,.65);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ink);font-weight:600;font-size:.78rem;line-height:1}
+.photo .dl{position:absolute;right:10px;bottom:10px;z-index:2;width:46px;height:46px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--accent);box-shadow:0 8px 20px -6px rgba(0,0,0,.6);transition:transform .2s,background .2s}
+.photo .dl img{width:20px;height:20px}
+.photo .dl:hover:not(:disabled){transform:scale(1.1);background:var(--accent-d)}
+.photo .dl:active:not(:disabled){transform:scale(.94)}
+.photo .dl.busy{opacity:.6}
+.photo .dl.done{background:#6FD0A4}
+.photo .dl.fail{background:var(--err)}
+.photo .dl:disabled{cursor:default}
 
 /* ---------- Cara pakai ---------- */
 .how{margin-top:64px}
@@ -121,6 +136,7 @@ footer{border-top:1px solid var(--line);padding:26px 20px 40px;text-align:center
 footer p{margin:0 0 4px}
 .fine{font-size:.78rem}
 
+@media(min-width:560px){.photos{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}}
 @media(min-width:760px){
   .hero-wrap{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
   .hero-art{display:grid}

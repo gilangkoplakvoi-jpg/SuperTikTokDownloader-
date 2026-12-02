@@ -44,24 +44,74 @@ input.addEventListener('keydown', (e) => { if (e.key === 'Enter') processData();
 mainBtn.addEventListener('click', processData);
 
 /* Simpan file ke perangkat */
-async function save(btn, url, name) {
+async function fetchSave(urls, name) {
+  let lastErr;
+  for (const u of [].concat(urls)) {
+    try {
+      const res = await fetch(u);
+      if (!res.ok) throw new Error('bad status');
+      const blob = await res.blob();
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      return;
+    } catch (e) { lastErr = e; }
+  }
+  throw lastErr;
+}
+
+async function save(btn, urls, name) {
   const small = btn.querySelector('small'), old = small ? small.textContent : null;
+  const img = btn.classList.contains('dl') ? btn.querySelector('img') : null;
+  const oldSrc = img ? img.getAttribute('src') : null;
   const setNote = (t) => { if (small) small.textContent = t; };
-  btn.disabled = true; setNote('Menyimpan...');
+  btn.disabled = true; btn.classList.add('busy'); setNote('Menyimpan...');
   try {
-    const res = await fetch(url);
-    if (!res.ok) throw new Error();
-    const blob = await res.blob();
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = name;
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    await fetchSave(urls, name);
     btn.classList.add('done'); setNote('Tersimpan');
+    if (img) img.src = 'icons/check-d.svg';
   } catch {
-    window.open(url, '_blank', 'noopener');
+    window.open([].concat(urls).pop(), '_blank', 'noopener');
     btn.classList.add('fail'); setNote('Dibuka di tab baru, tahan lalu simpan');
   }
-  setTimeout(() => { btn.disabled = false; btn.classList.remove('done', 'fail'); if (old !== null) setNote(old); }, 3000);
+  btn.classList.remove('busy');
+  setTimeout(() => {
+    btn.disabled = false; btn.classList.remove('done', 'fail');
+    if (old !== null) setNote(old);
+    if (img) img.src = oldSrc;
+  }, 2800);
+}
+
+async function saveAll(btn, list, id) {
+  const label = btn.querySelector('span');
+  btn.disabled = true; let fail = 0;
+  for (let i = 0; i < list.length; i++) {
+    label.textContent = `Menyimpan ${i + 1} dari ${list.length}`;
+    try { await fetchSave(photoUrls(list[i]), `SuperTikTok_${id}_${i + 1}.jpg`); } catch { fail++; }
+    await new Promise((r) => setTimeout(r, 450));
+  }
+  label.textContent = fail ? `${fail} foto gagal, simpan satu per satu` : 'Semua foto tersimpan';
+  setTimeout(() => { btn.disabled = false; label.textContent = 'Simpan semua'; }, 3500);
+}
+const photoUrls = (src) => [proxy(src) + '&output=jpg&q=95', src];
+
+/* Cek resolusi asli video supaya pilihan HD bisa dibandingkan */
+function probe(url) {
+  return new Promise((resolve) => {
+    const v = document.createElement('video');
+    const done = (r) => { clearTimeout(t); v.removeAttribute('src'); v.load(); resolve(r); };
+    const t = setTimeout(() => done(null), 8000);
+    v.preload = 'metadata'; v.muted = true;
+    v.onloadedmetadata = () => done(v.videoWidth ? Math.min(v.videoWidth, v.videoHeight) + 'p' : null);
+    v.onerror = () => done(null);
+    v.src = url;
+  });
+}
+async function annotate(btn, url, bytes) {
+  const small = btn.querySelector('small');
+  const res = await probe(url);
+  if (res && small) small.textContent = ['Tanpa watermark', res, fmtSize(bytes)].filter(Boolean).join(' · ');
 }
 
 function option({ cls = '', ico, title, note, url, file }) {
@@ -116,13 +166,26 @@ function render(d) {
   result.classList.toggle('is-photos', isPhotos);
 
   if (isPhotos) {
+    const total = d.images.length;
+    const head = document.createElement('div');
+    head.className = 'gallery-head';
+    head.innerHTML = `<div><b>${total} foto</b><small>Ketuk ikon unduh di foto</small></div>`;
+    const all = document.createElement('button');
+    all.type = 'button'; all.className = 'all-btn';
+    all.innerHTML = `${icon('download-d', 18)}<span>Simpan semua</span>`;
+    all.addEventListener('click', () => saveAll(all, d.images, id));
+    head.appendChild(all);
+    media.appendChild(head);
+
     const grid = document.createElement('div');
     grid.className = 'photos';
     d.images.forEach((src, i) => {
       const u = document.createElement('div');
       u.className = 'photo';
-      u.innerHTML = `<img src="${esc(proxy(src))}" alt="Foto ${i + 1}" loading="lazy"><button type="button">${icon('download', 16)}Foto ${i + 1}</button>`;
-      u.querySelector('button').addEventListener('click', (e) => save(e.currentTarget, src, `SuperTikTok_${id}_${i + 1}.jpg`));
+      u.innerHTML = `<img src="${esc(proxy(src))}" alt="Foto ${i + 1}" loading="lazy">
+        <span class="num">${i + 1}</span>
+        <button type="button" class="dl" aria-label="Simpan foto ${i + 1}">${icon('download-d', 20)}</button>`;
+      u.querySelector('button').addEventListener('click', (e) => save(e.currentTarget, photoUrls(src), `SuperTikTok_${id}_${i + 1}.jpg`));
       grid.appendChild(u);
     });
     media.appendChild(grid);
@@ -134,12 +197,20 @@ function render(d) {
     v.src = sd || hd;
     media.appendChild(v);
 
-    if (hd && hd !== sd) {
-      actions.appendChild(option({ cls: 'hd', ico: 'hd', title: 'Video HD', note: 'Tanpa watermark' + (d.hd_size ? ' · ' + fmtSize(d.hd_size) : ''), url: hd, file: `SuperTikTok_HD_${id}.mp4` }));
-    } else if (!hd) {
+    // Jika versi standar dan HD ternyata file yang sama, cukup tampilkan HD saja.
+    const same = !!(hd && sd && (hd === sd || (d.size && d.hd_size && d.size === d.hd_size)));
+    if (hd) {
+      const hdBtn = option({ cls: 'hd', ico: 'hd', title: 'Video HD', note: 'Tanpa watermark' + (d.hd_size || d.size ? ' · ' + fmtSize(d.hd_size || d.size) : ''), url: hd, file: `SuperTikTok_HD_${id}.mp4` });
+      actions.appendChild(hdBtn);
+      annotate(hdBtn, hd, d.hd_size || d.size);
+    } else {
       actions.appendChild(option({ ico: 'hd', title: 'Video HD', note: 'Tidak tersedia untuk video ini' }));
     }
-    actions.appendChild(option({ ico: 'video', title: hd && hd !== sd ? 'Video standar' : 'Video', note: 'Tanpa watermark' + (d.size ? ' · ' + fmtSize(d.size) : ''), url: sd, file: `SuperTikTok_${id}.mp4` }));
+    if (!same && sd) {
+      const sdBtn = option({ ico: 'video', title: hd ? 'Video standar' : 'Video', note: 'Tanpa watermark' + (d.size ? ' · ' + fmtSize(d.size) : ''), url: sd, file: `SuperTikTok_${id}.mp4` });
+      actions.appendChild(sdBtn);
+      annotate(sdBtn, sd, d.size);
+    }
   }
 
   if (d.music) actions.appendChild(option({ ico: 'music', title: 'Audio MP3', note: (d.music_info && d.music_info.title) || 'Suara asli video', url: abs(d.music), file: `SuperTikTok_Audio_${id}.mp3` }));
