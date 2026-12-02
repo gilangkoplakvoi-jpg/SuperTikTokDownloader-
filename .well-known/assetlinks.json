@@ -1,1 +1,8 @@
-
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "app.vercel.supertiktokdownloader.twa",
+    "sha256_cert_fingerprints": ["1E:EE:3E:53:C4:29:27:E6:60:FC:1A:50:A5:CD:17:47:FE:24:7C:D2:E8:20:65:66:DD:9C:C8:AB:40:E6:A5:9F"]
+  }
+}]
