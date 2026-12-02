@@ -1,14 +1,19 @@
 {
-  "short_name": "Super TikTok DL",
+  "id": "./",
   "name": "Super TikTok Downloader",
+  "short_name": "Super TikTok DL",
   "description": "Download video TikTok tanpa watermark, kualitas HD, MP3 dan foto slideshow.",
-  "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
-  ],
+  "lang": "id",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#0C1B33",
-  "theme_color": "#0C1B33"
+  "theme_color": "#0C1B33",
+  "categories": ["utilities", "multimedia"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
 }

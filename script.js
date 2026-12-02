@@ -231,3 +231,8 @@ document.addEventListener('pointerdown', (e) => {
   b.appendChild(s);
   setTimeout(() => s.remove(), 700);
 });
+
+/* Aktifkan mode aplikasi (PWA) */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
