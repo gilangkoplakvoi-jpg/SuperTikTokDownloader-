@@ -222,7 +222,7 @@ function render(d) {
 
 /* Riak halus saat tombol disentuh */
 document.addEventListener('pointerdown', (e) => {
-  const b = e.target.closest('.go, .opt, .dl, .all-btn, .paste');
+  const b = e.target.closest('.go, .opt, .dl, .all-btn, .paste, .ga-btn, .top-btn');
   if (!b || b.disabled) return;
   const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2;
   const s = document.createElement('span');
@@ -236,3 +236,16 @@ document.addEventListener('pointerdown', (e) => {
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
+
+
+/* Tombol "Pasang dari browser" (muncul hanya jika browser mendukung) */
+(() => {
+  const btn = document.getElementById('pwaBtn');
+  let evt = null;
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); evt = e; btn.hidden = false; });
+  btn.addEventListener('click', async () => {
+    if (!evt) return;
+    evt.prompt(); await evt.userChoice; evt = null; btn.hidden = true;
+  });
+  window.addEventListener('appinstalled', () => { btn.hidden = true; });
+})();
